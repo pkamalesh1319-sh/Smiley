@@ -639,7 +639,7 @@ setupCanvas();
 ```
 
 ## OUTPUT
-![alt text](<../Screenshot 2026-12-08 184317.png>)
+![Output](<../Screenshot 2026-12-08 184317.png>)
 
 ## RESULT
 Thus the program for creating Smiley using HTML5 Canvas graphics is successfully executed.
