@@ -1,97 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canvas Studio - Drawing App</title>
-    <link rel="stylesheet" href="style.css">
+<title>Smiley Drawing</title>
+<style>
+body {
+    background: #edf4fb;
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+}
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+    margin: auto;
+    box-shadow: 0 5px 20px #ccc;
+}
+h2 { color: #174a7e; }
+canvas {
+    background: #f8fbff;
+    border: 2px solid #dbeafe;
+    border-radius: 12px;
+}
+</style>
 </head>
 <body>
-    <header class="header">
-        <div class="brand">
-            <span class="logo">✏️</span>
-            <div>
-                <h1>Canvas Studio</h1>
-                <p>Bring your imagination to life</p>
-            </div>
-        </div>
-        <span class="status">● Ready to draw</span>
-    </header>
-    <main class="container">
-        <section class="toolbar">
-            <div class="tool-section">
-                <h3>Drawing Tools</h3>
-                <div class="tools">
-                    <button class="tool active" data-tool="freehand">
-                        ✍️ <span>Pen</span>
-                    </button>
-                    <button class="tool" data-tool="line">
-                        ╱ <span>Line</span>
-                    </button>
-                    <button class="tool" data-tool="rectangle">
-                        ▭ <span>Rectangle</span>
-                    </button>
-                    <button class="tool" data-tool="circle">
-                        ◯ <span>Circle</span>
-                    </button>
-                    <button class="tool" data-tool="eraser">
-                        🧽 <span>Eraser</span>
-                    </button>
-                </div>
-            </div>
-            <div class="tool-section">
-                <h3>Drawing Color</h3>
-                <div class="color-row">
-                    <input type="color" id="colorPicker" value="#6750e8">
-                    <span id="colorValue">#6750E8</span>
-                </div>
-                <div class="presets">
-                    <button data-color="#6750e8" style="background:#6750e8"></button>
-                    <button data-color="#ff5252" style="background:#ff5252"></button>
-                    <button data-color="#2196f3" style="background:#2196f3"></button>
-                    <button data-color="#00a86b" style="background:#00a86b"></button>
-                    <button data-color="#ff9800" style="background:#ff9800"></button>
-                    <button data-color="#111111" style="background:#111111"></button>
-                </div>
-            </div>
-            <div class="tool-section">
-                <h3>Brush Size</h3>
-                <div class="size-row">
-                    <input type="range" id="brushSize"
-                           min="1" max="30" value="5">
-                    <span id="sizeValue">5 px</span>
-                </div>
-            </div>
-            <div class="tool-section actions">
-                <h3>Canvas Actions</h3>
-                <button id="undoBtn" class="action-btn">↶ Undo</button>
-                <button id="clearBtn" class="action-btn danger">
-                    🗑 Clear Canvas
-                </button>
-                <button id="downloadBtn" class="action-btn primary">
-                    ⬇ Download PNG
-                </button>
-            </div>
-        </section>
-        <section class="workspace">
-            <div class="canvas-heading">
-                <div>
-                    <h2>Drawing Workspace</h2>
-                    <p>Start creating something amazing!</p>
-                </div>
-                <span class="canvas-label">800 × 500 Canvas</span>
-            </div>
-            <div class="canvas-container">
-                <canvas id="drawingCanvas"></canvas>
-            </div>
-            <p class="hint">
-                💡 Select a tool, choose your color and start drawing.
-            </p>
-        </section>
-    </main>
-    <footer>
-        <p> using HTML, CSS & JavaScript</p>
-    </footer>
-    <script src="script.js"></script>
+<div class="card">
+<h2>Smiley Face</h2>
+<p>Drawing using HTML5 Canvas</p>
+<canvas id="myCanvas" width="360" height="360"></canvas>
+</div>
+
+<script>
+let c = document.getElementById("myCanvas");
+let ctx = c.getContext("2d");
+
+// Face
+ctx.beginPath();
+ctx.arc(180,180,125,0,Math.PI*2);
+ctx.fillStyle = "yellow";
+ctx.fill();
+ctx.strokeStyle = "orange";
+ctx.lineWidth = 5;
+ctx.stroke();
+
+// Eyes
+ctx.fillStyle = "black";
+ctx.beginPath();
+ctx.arc(135,145,12,0,Math.PI*2);
+ctx.fill();
+
+ctx.beginPath();
+ctx.arc(225,145,12,0,Math.PI*2);
+ctx.fill();
+
+// Nose
+ctx.beginPath();
+ctx.arc(180,185,8,0,Math.PI*2);
+ctx.fillStyle = "orange";
+ctx.fill();
+
+// Smile
+ctx.beginPath();
+ctx.arc(180,175,70,0.2*Math.PI,0.8*Math.PI);
+ctx.strokeStyle = "brown";
+ctx.lineWidth = 8;
+ctx.stroke();
+</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 # Ex07 Smiley Drawing using HTML5 Canvas
-## Date:
+## Date:08-12-2026
 ## AIM:
 To design a web application to draw a smiley face using HTML5 Canvas and JavaScript.
 ## DESIGN STEPS:
@@ -22,8 +22,81 @@ Use CSS to create an attractive webpage and properly align the Canvas.
 Validate the HTML and CSS code and execute the web application in Localhost.
 
 ## PROGRAM
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smiley Drawing</title>
+<style>
+body {
+    background: #edf4fb;
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+}
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+    margin: auto;
+    box-shadow: 0 5px 20px #ccc;
+}
+h2 { color: #174a7e; }
+canvas {
+    background: #f8fbff;
+    border: 2px solid #dbeafe;
+    border-radius: 12px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Smiley Face</h2>
+<p>Drawing using HTML5 Canvas</p>
+<canvas id="myCanvas" width="360" height="360"></canvas>
+</div>
 
+<script>
+let c = document.getElementById("myCanvas");
+let ctx = c.getContext("2d");
+
+// Face
+ctx.beginPath();
+ctx.arc(180,180,125,0,Math.PI*2);
+ctx.fillStyle = "yellow";
+ctx.fill();
+ctx.strokeStyle = "orange";
+ctx.lineWidth = 5;
+ctx.stroke();
+
+// Eyes
+ctx.fillStyle = "black";
+ctx.beginPath();
+ctx.arc(135,145,12,0,Math.PI*2);
+ctx.fill();
+
+ctx.beginPath();
+ctx.arc(225,145,12,0,Math.PI*2);
+ctx.fill();
+
+// Nose
+ctx.beginPath();
+ctx.arc(180,185,8,0,Math.PI*2);
+ctx.fillStyle = "orange";
+ctx.fill();
+
+// Smile
+ctx.beginPath();
+ctx.arc(180,175,70,0.2*Math.PI,0.8*Math.PI);
+ctx.strokeStyle = "brown";
+ctx.lineWidth = 8;
+ctx.stroke();
+</script>
+</body>
+</html>
+```
 ## OUTPUT
-
+![alt text](<Screenshot 2026-12-12 103200.png>)
 ## RESULT
 Thus the program for creating Smiley using HTML5 Canvas graphics is successfully executed.
